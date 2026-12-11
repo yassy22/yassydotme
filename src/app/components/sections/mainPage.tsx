@@ -5,7 +5,6 @@ import Nav from "../sections/Nav";
 import FinalYear from "../FinalYear";
 import Works from "../Works";
 import Hero from "../Hero";
-import MySuperPower from "../MySuperPower";
 import { motion } from "framer-motion";
 
 export default function Home() {
@@ -20,7 +19,6 @@ export default function Home() {
         <Hero />
         <div className="hidden md:block">
           <FinalYear />
-          <MySuperPower />
         </div>
         <Works />
       </main>
