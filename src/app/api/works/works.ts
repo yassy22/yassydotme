@@ -55,16 +55,13 @@ import slipDesktop_new from "../../../../public/assets/images/works/sipdesk/slip
 
 // obscvra
 import obscvra_header from "../../../../public/assets/images/works/obscvra/obscvra01.png";
-import obscvra_i2 from "../../../../public/assets/images/works/obscvra/edition-02.webp";
-import obscvra_i3 from "../../../../public/assets/images/works/obscvra/edition-03.webp";
-import obscvra_i5 from "../../../../public/assets/images/works/obscvra/edition-05.webp";
-import obscvra_i6 from "../../../../public/assets/images/works/obscvra/edition-06.webp";
-import obscvra_i4 from "../../../../public/assets/images/works/obscvra/edition-04.webp";
-import obscvra_i7 from "../../../../public/assets/images/works/obscvra/edition-07.webp";
-import obscvra_i8 from "../../../../public/assets/images/works/obscvra/edition-08.webp";
-import obscvra_i9 from "../../../../public/assets/images/works/obscvra/edition-09.webp";
-import obscvra_i10 from "../../../../public/assets/images/works/obscvra/edition-10.webp";
-import obscvra_i11 from "../../../../public/assets/images/works/obscvra/edition-11.webp";
+import obscvra_i2 from "../../../../public/assets/images/works/obscvra/obscvra02.png";
+import obscvra_i3 from "../../../../public/assets/images/works/obscvra/obscvra03.png";
+import obscvra_i4 from "../../../../public/assets/images/works/obscvra/obscvra04.png";
+import obscvra_i5 from "../../../../public/assets/images/works/obscvra/obscvra05.png";
+import obscvra_i6 from "../../../../public/assets/images/works/obscvra/obscvra06.png";
+import obscvra_i7 from "../../../../public/assets/images/works/obscvra/obscvra07.png";
+import obscvra_i8 from "../../../../public/assets/images/works/obscvra/obscvra08.png";
 
 import { IWork } from "../../data/type";
 
@@ -123,7 +120,7 @@ Focus: User research, information design and web design`,
     description: `
 Luxury niche skincare brand concept — full visual identity developed from scratch, from naming to art direction. The universe revolves around a dark feminine aesthetic: minimal, cinematic, restrained. Inspired by the camera obscura — what hides itself always leaves an impression.
     `,
-    image: [obscvra_i2, obscvra_i3, obscvra_i5, obscvra_i6, obscvra_i4, obscvra_i7, obscvra_i8, obscvra_i9, obscvra_i10, obscvra_i11],
+    image: [obscvra_i2, obscvra_i3, obscvra_i4, obscvra_i5, obscvra_i6, obscvra_i7, obscvra_i8],
     imageHeader: [obscvra_header],
     roles: ["Brand Designer", "Art Director", "Naming & concept", "Logo & visual identity", "Packaging art direction", "Full creative brief"],
   },
@@ -201,4 +198,3 @@ This project helped me strengthen my skills in branding, creative direction, and
 ];
 
 export default works;
-
