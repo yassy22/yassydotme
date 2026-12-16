@@ -2,7 +2,6 @@
 import React from "react";
 
 import Nav from "../sections/Nav";
-import FinalYear from "../FinalYear";
 import Works from "../Works";
 import Hero from "../Hero";
 import MySuperPower from "../MySuperPower";
@@ -19,7 +18,6 @@ export default function Home() {
       <main>
         <Hero />
         <div className="hidden md:block">
-          <FinalYear />
           <MySuperPower />
         </div>
         <Works />
