@@ -1,3 +1,4 @@
+import { musicStudy } from "../../data/musicStudy";
 // clubSofa
 import hearder from "../../../../public/assets/images/works/clubSofa/headeri0.png";
 import clubsofa_i1 from "../../../../public/assets/images/works/clubSofa/clubsofa_i1.png";
@@ -95,11 +96,9 @@ const works: IWork[] = [
     slug: "music-and-movement",
     link: "https://www.figma.com/proto/6gn6DFo1wGUyCqxVipebne/UX-website?node-id=244-332&page-id=89%3A9&starting-point-node-id=244%3A332&t=SRq5VuFzfD2Yr02I-1",
     title: "Music & Movement",
-    description: `Music & Movement is a research project exploring how music shapes the experience of exercise. Through surveys, interviews and desk research, the project examines its role in motivation, focus and listening habits during indoor and outdoor activities.
-
-The findings are presented through an informational website, combining data visualizations, participant quotes and illustrations. Three themes guide the experience: the motivational boost of music, listening devices and the potential for distraction.
-
-Focus: User research, information design and web design`,
+    template: "ux",
+    study: musicStudy,
+    description: "What changes when you take the headphones off? We explored how music shapes exercise indoors and outdoors, then turned our findings into an illustrated website.",
     roles: ["Research", "Data Visualization", "Web Design"],
     imageHeader: [music_header],
     image: [music_01, music_02, music_03, music_04, music_05, music_06],

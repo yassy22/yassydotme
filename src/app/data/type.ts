@@ -2,6 +2,14 @@ import { StaticImageData } from "next/image";
 
 
 export interface IWork {
+  template?: "gallery" | "ux";
+  study?: Array<{
+    label: string;
+    title: string;
+    body: string;
+    quote?: string;
+    screens?: Array<{ src: string; caption: string; position?: string }>;
+  }>;
   id: number;
   slug: string;
   title: string;

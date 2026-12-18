@@ -1,3 +1,4 @@
+import UXStudy from "../../../components/UXStudy";
 import { notFound } from "next/navigation";
 import works from "../../../api/works/works";
 import Nav from "../../../components/sections/Nav";
@@ -97,12 +98,14 @@ const WorkPage = async ({ params }: WorkPageProps) => {
       </div>
 
       {/* ── Images ── */}
-      <WorkPresentation
-        work={{
-          ...work,
-          image: work.image,
-        }}
-      />
+      {work.template === "ux" && work.study?.length ? (
+        <>
+          <UXStudy sections={work.study} />
+          <WorkPresentation work={work} />
+        </>
+      ) : (
+        <WorkPresentation work={{ ...work, image: work.image }} />
+      )}
 
       {/* ── Next Work ── */}
       <Link href={`/works/${nextWork.slug}`}>
