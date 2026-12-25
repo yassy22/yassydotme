@@ -1,0 +1,16 @@
+.page {
+  background: var(--background);
+}
+
+.landing {
+  --intro-height: calc(100svh - env(safe-area-inset-bottom, 0px));
+  display: flow-root;
+}
+
+.landing > header {
+  margin-top: calc(var(--intro-height) - var(--nav-height));
+}
+
+.landing > main {
+  margin-top: calc(-1 * var(--intro-height));
+}

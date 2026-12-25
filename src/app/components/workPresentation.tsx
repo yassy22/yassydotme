@@ -5,12 +5,10 @@ import { motion, useInView } from "framer-motion";
 
 import { StaticImageData } from "next/image";
 
-interface Work {
-  id: number;
-  image: (string | StaticImageData)[];
-}
+import type { IWork } from "../data/type";
+import AnimatedGallery from "./AnimatedGallery";
 
-function WorkImage({ image, index }: { image: string | StaticImageData; index: number }) {
+function WorkImage({ image, index, language }: { language?: string; image: string | StaticImageData; index: number }) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true });
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -46,15 +44,15 @@ function WorkImage({ image, index }: { image: string | StaticImageData; index: n
           loop
           muted
           playsInline
-          className="w-full h-auto rounded-lg"
+          className="w-full h-auto"
         />
       ) : (
         <Image
           width={1200}
           height={800}
           src={image}
-          alt={`work image ${index + 1}`}
-          className="w-full h-auto rounded-lg"
+          alt={`${language === "nl" ? "Projectbeeld" : "Work image"} ${index + 1}`}
+          className="w-full h-auto"
           loading={index === 0 ? "eager" : "lazy"}
         />
       )}
@@ -62,17 +60,19 @@ function WorkImage({ image, index }: { image: string | StaticImageData; index: n
   );
 }
 
-function WorkPresentation({ work }: { work: Work }) {
+function WorkPresentation({ work }: { work: IWork }) {
   return (
     <section
-      className="px-5 md:px-10 pt-10 pb-20"
-      data-nav="light"
-      style={{ backgroundColor: "#FCFAF6" }}
+      className="pb-12 md:pb-20"
     >
       <div className="flex flex-col gap-8 md:gap-16 items-center">
-        {work.image.map((image, index) => (
-          <WorkImage key={index} image={image} index={index} />
-        ))}
+        {work.image.map((image, index) =>
+          typeof image === "object" && "type" in image ? (
+            <AnimatedGallery key={index} block={image} />
+          ) : (
+            <WorkImage language={work.language} key={index} image={image} index={index} />
+          )
+        )}
       </div>
     </section>
   );

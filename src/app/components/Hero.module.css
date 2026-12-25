@@ -1,0 +1,214 @@
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 9rem 4vw;
+  text-align: center;
+  color: var(--obsidian);
+}
+
+.layout {
+  width: 100%;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .16em;
+  white-space: nowrap;
+  font-size: min(8.6vw, 12svh);
+  letter-spacing: -.065em;
+  line-height: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bubble {
+    animation:
+      glance 2.25s cubic-bezier(.45, 0, .18, 1) backwards,
+      followArc 2.25s cubic-bezier(.37, 0, .2, 1) backwards,
+      openBubble .65s 2.25s cubic-bezier(.22, 1, .36, 1) backwards;
+    transition: scale .35s ease;
+  }
+
+  .bubble:hover {
+    scale: 1.08;
+  }
+
+  .greeting, .name, .copy {
+    animation: reveal .65s cubic-bezier(.22, 1, .36, 1) backwards;
+  }
+
+  .greeting { animation-delay: 2.24s; }
+  .name { animation-delay: 2.34s; }
+  .copy { animation-delay: 2.56s; }
+  .navigation {
+    animation: showNavigation .45s ease-out 3.43s backwards;
+  }
+
+  .signature path {
+    stroke-dasharray: 1;
+    animation: sign .9s 3.5s ease-in-out backwards;
+  }
+
+  .signature circle {
+    animation: dot .15s 4.4s backwards;
+  }
+
+  .scrollLink path {
+    stroke-dasharray: 1;
+    animation: draw .85s 3.2s ease-in-out backwards;
+  }
+
+  .scrollLink svg {
+    transition: transform .3s ease-out;
+  }
+
+  .scrollLink:is(:hover, :focus-visible) svg {
+    transform: translateY(6px);
+  }
+}
+
+.intro {
+  position: relative;
+  max-width: 39ch;
+  margin: 3svh auto 0;
+  font-size: clamp(1.0625rem, 1.8vw, 1.625rem);
+}
+
+.signature {
+  position: absolute;
+  top: calc(100% + 1rem);
+  right: 8%;
+  rotate: -9deg;
+  width: clamp(72px, 7vw, 106px);
+  fill: none;
+  stroke: var(--obsidian);
+  color: var(--obsidian);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.scrollLink {
+  position: absolute;
+  bottom: max(85px, 16svh);
+  right: 9vw;
+  width: clamp(46px, 5vw, 82px);
+}
+
+@keyframes sign {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes dot {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes showNavigation {
+  from { opacity: 0; visibility: hidden; }
+  to { opacity: 1; visibility: visible; }
+}
+
+@keyframes glance {
+  0%, 15% { translate: 0; }
+  36%, 40% { translate: -30vw; }
+  71%, 75% { translate: 30vw; }
+  100% { translate: 0; }
+}
+
+@keyframes followArc {
+  0% { transform: translate(.75em, .7em) scale(.14); }
+  13% { transform: translate(.75em, .5em); }
+  31%, 40% { transform: translate(.75em, -17svh) scale(1.13); }
+  61% { transform: translate(.75em, 23svh) scale(1.25); }
+  76% { transform: translate(.75em, 12svh) scale(1.12); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
+/* Reserve the full pill width and reveal both sides around a fixed center. */
+@keyframes openBubble {
+  from { clip-path: inset(0 .6em round 1em); }
+  to { clip-path: inset(0 0 round 1em); }
+}
+
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.period, .play {
+  position: relative;
+}
+
+.rays {
+  position: absolute;
+  width: .38em;
+  left: 0;
+  top: .12em;
+}
+
+.play {
+  color: var(--home-accent);
+  text-decoration: underline wavy;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .18em;
+}
+
+.flower {
+  position: absolute;
+  bottom: 105%;
+  left: 50%;
+  width: 2.2em;
+  pointer-events: none;
+  transform: translateX(-50%) rotate(-40deg) scale(0);
+  transform-origin: bottom center;
+}
+
+@media (hover: hover) {
+  .play:hover .flower {
+    transform: translateX(-50%) rotate(12deg) scale(1);
+  }
+}
+
+.play:is(:focus-visible, [aria-pressed="true"]) .flower {
+  transform: translateX(-50%) rotate(12deg) scale(1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .flower {
+    transition: transform .42s cubic-bezier(.2, 1.65, .4, 1);
+  }
+  .rays {
+    animation: reveal .4s 2.73s backwards;
+  }
+}
+
+.status {
+  position: absolute;
+  top: clamp(16px, 4svh, 44px);
+  left: 5vw;
+  display: flex;
+  align-items: center;
+  gap: .6em;
+  font-size: clamp(12px, 1vw, 15px);
+  letter-spacing: -.02em;
+}
+.status::before {
+  content: "";
+  background: #548243;
+  width: .65em;
+  height: .65em;
+  border-radius: 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .status { animation: reveal .5s 3s backwards; }
+}

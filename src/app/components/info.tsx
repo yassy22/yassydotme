@@ -1,104 +1,29 @@
-"use client";
-import React from "react";
-import { motion } from "framer-motion";
-import { NewYork } from "../fonts/newyork";
-import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
+import type { IWork } from "../data/type";
+import styles from "./Project.module.css";
 
-interface Work {
-  title: string;
-  description: string;
-  roles: string[];
-  link?: string;
-  research?: string;
-}
-
-function Info({ work }: { work: Work }) {
+export default function Info({ work }: { work: IWork }) {
+  const roles = work.detailRoles ?? work.roles;
+  const nl = work.language === "nl";
   return (
-    <section
-      className="hidden lg:block w-full px-16 py-24"
-      data-nav="light"
-      style={{ backgroundColor: "#FCFAF6" }}
-    >
-      {/* Top row : titre + description */}
-      <div className="flex items-start justify-between gap-20 border-t pt-12" style={{ borderColor: "rgba(0,0,0,0.1)" }}>
-
-        {/* Titre */}
-        <motion.h1
-          className={`${NewYork.variable} font-newYork leading-none`}
-          style={{
-            fontSize: "clamp(48px, 6vw, 96px)",
-            color: "#101010",
-            maxWidth: "45%",
-            flexShrink: 0,
-          }}
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          viewport={{ once: true }}
-        >
-          {work.title}
-        </motion.h1>
-
-        {/* Description + liens */}
-        <motion.div
-          className="flex flex-col gap-6 pt-2"
-          style={{ maxWidth: "45%" }}
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-          viewport={{ once: true }}
-        >
-          <p
-            className="whitespace-pre-line leading-relaxed"
-            style={{ fontSize: "15px", color: "#101010", opacity: 0.7 }}
-          >
-            {work.description}
-          </p>
-
-          <div className="flex flex-col gap-2">
-            {work.link?.trim() && (
-              <Link
-                href={work.link}
-                className="inline-flex items-center gap-1 font-bold text-[13px] underline underline-offset-4"
-                style={{ color: "#C4572A" }}
-              >
-                View the project <ArrowUpRight size={14} />
-              </Link>
-            )}
-            {work.research?.trim() && (
-              <Link
-                href={work.research}
-                className="inline-flex items-center gap-1 font-bold text-[13px] underline underline-offset-4"
-                style={{ color: "#C4572A" }}
-              >
-                Desk research <ArrowUpRight size={14} />
-              </Link>
-            )}
-          </div>
-        </motion.div>
+    <section className={styles.info} aria-label={nl ? "Projectoverzicht" : "Project overview"}>
+      <div>
+        <h2>Disciplines</h2>
+        <p>{Array.isArray(roles) ? roles.join(" · ") : roles}</p>
       </div>
-
-      {/* Bottom row : rôles */}
-      <motion.div
-        className="flex flex-wrap gap-3 mt-12"
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-        viewport={{ once: true }}
-      >
-        {work.roles.map((role, i) => (
-          <span
-            key={i}
-            className="px-4 py-2 rounded-full text-[11px] font-bold uppercase tracking-widest"
-            style={{ backgroundColor: "#C4572A", color: "#fff" }}
-          >
-            {role}
-          </span>
-        ))}
-      </motion.div>
+      <div>
+        <p className={styles.description}>{work.description.trim()}</p>
+        {(work.link?.trim() || work.research?.trim()) && (
+          <div className={styles.links}>
+            {work.link?.trim() && (
+              <Link href={work.link}>
+                {work.link.includes("figma.com/proto/") ? (nl ? "Bekijk het prototype" : "View prototype") : (nl ? "Bekijk het project" : "View the project")} ↗
+              </Link>
+            )}
+            {work.research?.trim() && <Link href={work.research}>{nl ? "Bronnenonderzoek" : "Desk research"} ↗</Link>}
+          </div>
+        )}
+      </div>
     </section>
   );
 }
-
-export default Info;

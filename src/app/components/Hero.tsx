@@ -1,147 +1,57 @@
-"use client";
-import React, { useRef, useState, useEffect } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { geist } from "../fonts/landing";
+import Introduction from "./sections/Introduction";
+import HeroDrawings from "./HeroDrawings";
+import styles from "./Hero.module.css";
 
-
-export default function StudioPage() {
-  const wrapperRef = useRef(null);
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(max-width: 767px)");
-    const update = () => setIsMobile(mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, []);
-
-  const { scrollYProgress } = useScroll({
-    target: wrapperRef,
-    offset: ["start start", "end start"],
-  });
-
-  const leftX = useTransform(
-    scrollYProgress,
-    isMobile ? [0, 0.4] : [0, 0.7],
-    isMobile ? ["0vw", "17vw"] : ["0vw", "30vw"]
-  );
-  const rightX = useTransform(
-    scrollYProgress,
-    isMobile ? [0, 0.4] : [0, 0.7],
-    isMobile ? ["0vw", "-17vw"] : ["0vw", "-30vw"]
-  );
-  const downZ = useTransform(scrollYProgress, [0, 0.3], ["0vw", "27vw"]);
-  const videoScale = useTransform(scrollYProgress, [0.3, 0.6], [0.3, 1.02]);
-  const scrollDownOpacity = useTransform(scrollYProgress, [0, 0.08], [1, 0]);
-
+export default function Hero() {
   return (
-    <div
-      ref={wrapperRef}
+    <section
       data-nav="light"
-      className="h-[220svh] md:h-[250vh]"
-      style={{ backgroundColor: "#FCFAF6", color: "#101010" }}
+      className={`${geist.className} ${styles.hero}`}
     >
-      <div
-        className="sticky top-0 h-[100svh] md:h-screen px-4 flex flex-col justify-center -translate-y-10 md:translate-y-0 md:block md:pt-[clamp(96px,18svh,160px)]"
-        style={{}}
-      >
-        {/* Nom */}
-        <motion.div
-          className="w-full text-center"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6 }}
-        >
-          <h1
-            className="uppercase leading-none font-black"
-            style={{
-              fontSize: "clamp(32px, 11.5vw, 184px)",
-              letterSpacing: "-0.02em",
-              fontFamily: "'Arial Black', 'Arial', sans-serif",
-              lineHeight: 0.88,
-            }}
-          >
-            YASMINE
-          </h1>
-          <h1
-            className="uppercase leading-none font-black"
-            style={{
-              fontSize: "clamp(32px, 11.5vw, 184px)",
-              letterSpacing: "-0.02em",
-              fontFamily: "'Arial Black', 'Arial', sans-serif",
-              lineHeight: 0.88,
-            }}
-          >
-            YAHYE ADEN
-          </h1>
-        </motion.div>
-
-        {/* Middle row */}
-        <div className="relative w-full flex items-start justify-center mt-8 md:mt-20 min-h-[clamp(14px,3.2vw,58px)]">
-          <motion.span
-            className="absolute left-4 uppercase font-black leading-none"
-            style={{
-              fontSize: "clamp(14px, 3.2vw, 58px)",
-              fontFamily: "'Arial Black', 'Arial', sans-serif",
-              lineHeight: 0.88,
-              letterSpacing: "-0.02em",
-              x: leftX,
-            }}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-          >
-            A VISUAL
-          </motion.span>
-
-          <div className="hidden md:flex absolute inset-0 items-start justify-center pointer-events-none">
-          <motion.div
-            className="w-full flex-shrink-0"
-            style={{
-              scale: videoScale,
-              transformOrigin: "top center",
-              y: downZ,
-            }}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.9, delay: 0.4 }}
-          >
-            <video
-              src="/video/V1.mp4"
-              autoPlay
-              muted
-              loop
-              playsInline
-              className="w-full h-full object-cover"
+      <HeroDrawings />
+      <p className={styles.status}>Available for work · Based in Belgium</p>
+      <div className={styles.layout}>
+        <h1 className={styles.title}>
+          <span className={styles.greeting}>Hi, I’m </span>
+          <video
+            aria-hidden="true"
+            src="/video/intro.mp4"
+            poster="/video/intro.jpg"
+            autoPlay
+            muted
+            loop
+            playsInline
+            className={`${styles.bubble} block h-[1.05em] w-[2.25em] shrink-0 rounded-full bg-[var(--home-accent)] object-cover`}
+          />
+          <span className={`${styles.name} font-semibold  tracking-[-0.075em]`}>
+            Yasmine<span className={styles.period}>.
+              <svg aria-hidden="true" viewBox="0 0 48 48" className={styles.rays}>
+                <path d="M7 25Q11 14 10 5M18 29Q27 15 36 10M24 39L44 34" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round"/>
+              </svg>
+            </span>
+          </span>
+        </h1>
+        <div className={styles.intro}>
+          <Introduction />
+          <svg aria-hidden="true" className={styles.signature} viewBox="0 0 170 80">
+            <path
+              pathLength="1"
+              strokeWidth="5"
+              d="M6 23C14 6 29 4 24 17C8 57 42 32 50 9C43 29 32 70 13 68C-1 65 21 51 34 48L55 41
+                 C63 27 70 27 73 33C68 21 47 41 54 48C59 53 73 35 75 29C66 53 76 48 94 29
+                 C87 34 102 44 89 47Q79 47 85 43C98 41 107 34 113 27C105 33 120 44 108 46Q98 46 104 42Q122 38 132 26
+                 C118 57 144 41 151 25C142 51 132 75 115 73C102 71 124 55 155 45"
             />
-          </motion.div>
-          </div>
-
-          <motion.span
-            className="absolute right-4 uppercase font-black leading-none"
-            style={{
-              fontSize: "clamp(14px, 3.2vw, 58px)",
-              fontFamily: "'Arial Black', 'Arial', sans-serif",
-              lineHeight: 0.88,
-              letterSpacing: "-0.02em",
-              x: rightX,
-            }}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-          >
-            DESIGNER
-          </motion.span>
+            <circle cx="162" cy="41" r="3.6" fill="currentColor" stroke="none" />
+          </svg>
         </div>
-
-        {/* Scroll down */}
-        <motion.div
-          className="absolute bottom-7 left-1/2 -translate-x-1/2 text-[11px] uppercase tracking-widest"
-          style={{ opacity: scrollDownOpacity }}
-        >
-          SCROLL DOWN
-        </motion.div>
       </div>
-    </div>
+      <a href="#selected-works" aria-label="View selected works" className={styles.scrollLink}>
+        <svg aria-hidden="true" viewBox="0 0 94 102" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+          <path pathLength="1" d="M7 10C29 3 75 29 60 51C50 66 29 46 48 36C76 22 96 62 53 94M51 76L52 95L72 92" />
+        </svg>
+      </a>
+    </section>
   );
 }

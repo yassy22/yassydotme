@@ -53,3 +53,6 @@ videos/*
 !videos/*.ts
 public/_next-video
 .claude/
+
+# Private Music & Movement study captures
+/public/music-study/

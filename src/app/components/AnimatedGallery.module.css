@@ -1,0 +1,36 @@
+.gallery {
+  width: 100%;
+  max-width: 1600px;
+  min-width: 0;
+  scroll-margin-top: var(--nav-height);
+  container-type: inline-size;
+}
+.frame {
+  --gap: 1.25cqw;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--gap);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #f4f1eb;
+}
+.track { animation: scroll linear infinite; }
+.frame[data-variant="alternating"] .track:nth-child(2) { animation-direction: reverse; }
+.frame[data-paused="true"] .track { animation-play-state: paused; }
+.group {
+  display: grid;
+  gap: var(--gap);
+  /* Include the seam in each repeated half of the track. */
+  padding-bottom: var(--gap);
+}
+.group img { display: block; width: 100%; height: auto; }
+@keyframes scroll {
+  from { transform: translateY(0); }
+  to { transform: translateY(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .track { animation: none; }
+  .group[aria-hidden="true"] { display: none; }
+  .frame { overflow-y: auto; }
+}

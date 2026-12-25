@@ -1,0 +1,25 @@
+.hello {
+  width: clamp(76px, 13vw, 185px);
+}
+
+.bio {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  align-items: start;
+  gap: 8vw;
+  padding-block: 3vh;
+  font-size: clamp(18px, 1.65vw, 26px);
+  letter-spacing: -.025em;
+  line-height: 1.45;
+}
+
+.bio p:first-child {
+  font-size: clamp(32px, 3.8vw, 64px);
+  letter-spacing: -.055em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+@media (max-width: 760px) {
+  .bio { grid-template-columns: 1fr; gap: 1.5rem; }
+}

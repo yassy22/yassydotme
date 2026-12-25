@@ -1,0 +1,60 @@
+.drawings {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  --home-accent: var(--obsidian);
+  color: var(--obsidian);
+}
+
+.drawings > svg {
+  position: absolute;
+  translate: -50% 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 3;
+}
+
+.spark { width: min(5vw, 7svh); left: 54%; top: 14%; }
+.comet { width: min(11vw, 15svh); left: 22%; top: 19%; }
+.flyingEye { width: min(15vw, 21svh); left: 82%; top: 10%; }
+.walker { width: min(10vw, 14svh); left: 15%; bottom: 20%; }
+
+@media (max-width: 860px) {
+  .spark { width: 7vw; left: 52%; top: 11%; }
+  .comet { width: min(21vw, 14svh); left: 19%; top: 21%; }
+  .flyingEye { width: min(24vw, 14svh); left: 80%; top: 16%; }
+  .walker { width: min(20vw, 12svh); left: 19%; bottom: 18%; }
+}
+
+@media (max-height: 600px) {
+  .comet { top: 10%; }
+  .flyingEye { top: 5%; }
+  .walker { left: 10%; bottom: 17%; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .spark, .comet, .flyingEye, .walker {
+    animation: appear .55s cubic-bezier(.2, 1.45, .35, 1) backwards;
+  }
+
+  .comet { animation-delay: 2.85s; }
+  .spark, .flyingEye { animation-delay: 3s; }
+  .walker { animation-delay: 3.15s; }
+
+  .blink {
+    transform-origin: 84px 64px;
+    animation: blink .34s 4.5s ease-in-out;
+  }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: scale(.55) rotate(-12deg); }
+  to { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+@keyframes blink {
+  0%, 100% { transform: scaleY(1); }
+  45%, 55% { transform: scaleY(.08); }
+}

@@ -1,0 +1,123 @@
+.footer {
+  position: relative;
+  color: var(--obsidian);
+  padding: 0 5vw env(safe-area-inset-bottom, 0px);
+  display: grid;
+  min-height: 100svh;
+  grid-template-rows: 1fr auto;
+}
+
+.contact {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-block: clamp(100px, 18svh, 230px);
+}
+
+.contact h2 {
+  display: flex;
+  align-items: center;
+  gap: .15em;
+  font-weight: 400;
+  font-size: min(14vw, 11rem);
+  line-height: 1;
+  letter-spacing: -.07em;
+}
+
+.contact h2 span {
+  color: var(--home-accent);
+  letter-spacing: -.05em;
+  font-weight: 600;
+}
+
+.contact h2 svg {
+  color: var(--obsidian);
+  width: 1.22em;
+}
+
+.email {
+  margin-top: 1.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: .65em;
+  font-size: clamp(1rem, 2vw, 1.75rem);
+  letter-spacing: -.035em;
+  border-bottom: 1px solid;
+  padding-bottom: .15em;
+}
+
+.end {
+  position: relative;
+  margin: auto;
+  width: 100%;
+  max-width: 1540px;
+  border-top: 1px solid #596b2d42;
+  display: flex;
+  align-items: baseline;
+  padding-block: 1.8rem;
+  gap: 2rem;
+  font-size: .9rem;
+}
+
+.end > span { margin-right: auto; }
+
+.plane {
+  position: absolute;
+  color: var(--obsidian);
+  width: clamp(110px, 14vw, 212px);
+  right: 12%;
+  bottom: calc(50% + min(11vw, 8rem) + 2rem);
+  max-height: 12svh;
+}
+
+.peek {
+  position: absolute;
+  right: 1rem;
+  bottom: 100%;
+  width: 86px;
+  aspect-ratio: 369 / 240;
+  overflow: hidden;
+}
+
+.peek::before {
+  content: "";
+  display: block;
+  height: 100%;
+  background: url("/assets/images/home/peek.svg") center bottom / contain no-repeat;
+  transform: translateY(20%);
+}
+.back:is(:hover, :focus-visible) .peek::before { transform: translateY(0); }
+
+.footer a:hover { color: var(--home-accent); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .contact h2 svg, .email span, .peek::before { transition: transform .4s cubic-bezier(.22, 1.4, .36, 1); }
+  .contact:has(.email:is(:hover, :focus-visible)) h2 svg { transform: rotate(10deg) translateY(-6%); }
+  .email:hover span { transform: translate(3px, -3px); }
+}
+
+@media (max-width: 600px) {
+  .end { flex-wrap: wrap; gap: .8rem 1.5rem; }
+  .end > span { width: 100%; }
+  .end a:last-child { margin-left: auto; }
+}
+
+@media (max-height: 640px) {
+  .plane { display: none; }
+}
+
+.copy { font-size: 14px; padding: 12px 16px; }
+.copy:hover { text-decoration: underline; }
+.feedback { height: 24px; font-size: 12px; color: #57534f; position: relative; }
+.feedback[data-copied="true"]::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translateX(-50%);
+  width: min(60px, 9svh);
+  aspect-ratio: 321 / 312;
+  background: url("/mini/coffee.svg") center / contain no-repeat;
+}

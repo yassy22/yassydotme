@@ -1,0 +1,70 @@
+.top, .title, .next {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.top { margin-bottom: clamp(24px, 3vw, 48px); font-size: 15px; }
+.top a { font-size: inherit; padding-block: .5em; }
+.top a:hover { text-decoration: underline; }
+.title {
+  gap: 3vw;
+  border-bottom: 2px solid;
+  padding-bottom: clamp(24px, 3vw, 48px);
+  margin-bottom: clamp(20px, 3vw, 48px);
+}
+.title h1 {
+  font-size: min(8.7vw, 148px);
+  font-weight: 550;
+  line-height: 1;
+  letter-spacing: -.075em;
+  text-wrap: balance;
+}
+.title svg { width: min(11vw, 150px); flex: none; }
+.cover, .preview { position: relative; overflow: hidden; }
+.cover { aspect-ratio: 2 / 1; }
+.cover img, .preview img { object-fit: cover; }
+.info {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 5vw;
+  padding-block: clamp(32px, 5vw, 84px);
+  line-height: 1.55;
+}
+.info h2 { font-weight: 550; margin-bottom: .45em; }
+.info h2 + p { color: #56524e; }
+.description {
+  white-space: pre-line;
+  max-width: 62ch;
+  font-size: clamp(18px, 1.6vw, 26px);
+  letter-spacing: -.025em;
+}
+.links { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 1.5rem; }
+.links a { font-size: 16px; border-bottom: 1px solid; }
+.next {
+  gap: 4vw;
+  border-top: 2px solid;
+  padding-block: 3vw;
+  font-size: 16px;
+}
+.next h2 {
+  margin-block: .25em;
+  font-size: clamp(32px, 5vw, 84px);
+  font-weight: 500;
+  letter-spacing: -.06em;
+  line-height: 1.05;
+}
+.next p { color: #56524e; }
+.preview { width: 30%; flex: none; aspect-ratio: 3 / 2; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .preview img { transition: transform .35s ease; }
+  .next:hover img { transform: scale(1.04); }
+}
+@media (max-width: 700px) {
+  .cover { aspect-ratio: 4 / 3; }
+  .title h1 { font-size: 11vw; }
+  .title svg { width: 16vw; }
+  .info { grid-template-columns: 1fr; gap: 24px; }
+  .next { flex-direction: column; align-items: stretch; padding-block: 24px; }
+  .preview { width: 100%; }
+}

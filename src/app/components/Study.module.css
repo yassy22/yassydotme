@@ -1,0 +1,59 @@
+.study {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) minmax(0, 3fr);
+  gap: 5vw;
+  border-top: 2px solid;
+  padding-top: 3rem;
+}
+.nav {
+  position: sticky;
+  top: calc(var(--nav-height) + 1rem);
+  align-self: start;
+  background: white;
+  z-index: 2;
+}
+.nav strong { font-size: 1.4rem; letter-spacing: -.045em; font-weight: 550; }
+.nav ol { margin-top: 1rem; }
+.nav a {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  min-height: 48px;
+  font-size: clamp(16px, 1.3vw, 21px);
+  letter-spacing: -.035em;
+  color: #615e5a;
+  border-top: 1px solid #10101026;
+}
+.nav a span:first-child { font-size: .75em; font-variant-numeric: tabular-nums; }
+.nav a span:last-child:not(:first-child) { margin-left: auto; }
+.nav a[aria-current], .nav a:hover { color: black; font-weight: 600; border-color: currentColor; }
+.nav select { display: none; }
+.chapter { scroll-margin-top: calc(var(--nav-height) + 1rem); padding-bottom: clamp(3rem, 6vw, 7rem); }
+.chapter:focus { outline: none; }
+.chapter:focus-visible h2 { border-left: 2px solid; padding-left: .3em; }
+.chapter + .chapter { border-top: 1px solid #10101036; padding-top: 2.5rem; }
+@media (max-width: 960px), (max-height: 610px) {
+  .study { display: block; padding-top: 0; }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    top: var(--nav-height);
+    padding-block: .6rem;
+    border-bottom: 1px solid;
+    margin-bottom: 2rem;
+  }
+  .nav strong { font-size: 1.05rem; }
+  .nav ol { display: none; }
+  .nav select {
+    display: block;
+    min-width: 0;
+    max-width: 68%;
+    min-height: 44px;
+    background: white;
+    color: black;
+    font-size: 16px;
+  }
+  .chapter { scroll-margin-top: calc(var(--nav-height) + 84px); }
+}

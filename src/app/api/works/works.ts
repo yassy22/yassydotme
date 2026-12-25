@@ -1,3 +1,4 @@
+import { musicStudy } from "../../data/musicStudy";
 // clubSofa
 import hearder from "../../../../public/assets/images/works/clubSofa/headeri0.png";
 import clubsofa_i1 from "../../../../public/assets/images/works/clubSofa/clubsofa_i1.png";
@@ -54,14 +55,20 @@ import slipDesktop_new from "../../../../public/assets/images/works/sipdesk/slip
 
 
 // obscvra
+import quiet from "../../../../public/assets/images/works/obscvra/skin-notes/the-quiet-ritual.webp";
+import surface from "../../../../public/assets/images/works/obscvra/skin-notes/surface.webp";
+import rhythm from "../../../../public/assets/images/works/obscvra/skin-notes/rhythm.webp";
+import drop from "../../../../public/assets/images/works/obscvra/skin-notes/a-single-drop.webp";
+import serum from "../../../../public/assets/images/works/obscvra/skin-notes/the-serum.webp";
+import evening from "../../../../public/assets/images/works/obscvra/skin-notes/evening.webp";
 import obscvra_header from "../../../../public/assets/images/works/obscvra/obscvra01.png";
 import obscvra_i2 from "../../../../public/assets/images/works/obscvra/obscvra02.png";
-import obscvra_i3 from "../../../../public/assets/images/works/obscvra/obscvra03.png";
 import obscvra_i4 from "../../../../public/assets/images/works/obscvra/obscvra04.png";
 import obscvra_i5 from "../../../../public/assets/images/works/obscvra/obscvra05.png";
 import obscvra_i6 from "../../../../public/assets/images/works/obscvra/obscvra06.png";
-import obscvra_i7 from "../../../../public/assets/images/works/obscvra/obscvra07.png";
 import obscvra_i8 from "../../../../public/assets/images/works/obscvra/obscvra08.png";
+import obscvra_mobile from "../../../../public/assets/images/works/obscvra/obscvra-mobile.png";
+import obscvra_i9 from "../../../../public/assets/images/works/obscvra/obscvra09.png";
 
 import { IWork } from "../../data/type";
 
@@ -95,23 +102,14 @@ const works: IWork[] = [
     slug: "music-and-movement",
     link: "https://www.figma.com/proto/6gn6DFo1wGUyCqxVipebne/UX-website?node-id=244-332&page-id=89%3A9&starting-point-node-id=244%3A332&t=SRq5VuFzfD2Yr02I-1",
     title: "Music & Movement",
-    description: `Music & Movement is a research project exploring how music shapes the experience of exercise. Through surveys, interviews and desk research, the project examines its role in motivation, focus and listening habits during indoor and outdoor activities.
-
-The findings are presented through an informational website, combining data visualizations, participant quotes and illustrations. Three themes guide the experience: the motivational boost of music, listening devices and the potential for distraction.
-
-Focus: User research, information design and web design`,
+    template: "ux",
+    language: "nl",
+    detailRoles: ["Gebruikersonderzoek", "Datavisualisatie", "Webdesign"],
+    study: musicStudy,
+    description: "Wat verandert er als je zonder muziek sport? We onderzochten hoe sporters muziek beleven tijdens het binnen- en buitensporten. Onze bevindingen vertaalden we naar een geïllustreerde website.",
     roles: ["Research", "Data Visualization", "Web Design"],
     imageHeader: [music_header],
     image: [music_01, music_02, music_03, music_04, music_05, music_06],
-  },
-  {
-    id: 10,
-    slug: "solene",
-    title: "Solène",
-    description: `Visual identity for Solène, a homewear brand with a soft, refined aesthetic. The identity brings together an expressive serif wordmark, a flowing monogram, and a palette of blush pink, powder blue, cream, and deep brown. The visual universe extends across clothing tags, printed materials, and homewear imagery.`,
-    image: [solene_intro, solene_logo, solene_colors, solene_wordmark, solene_typography, solene_tags, solene_packaging, solene_fabrics, solene_lifestyle, solene_box, solene_navy, solene_blue, solene_collection],
-    imageHeader: [solene_header],
-    roles: ["Branding", "Visual identity", "Print design"],
   },
   {
     id: 1,
@@ -120,22 +118,34 @@ Focus: User research, information design and web design`,
     description: `
 Luxury niche skincare brand concept — full visual identity developed from scratch, from naming to art direction. The universe revolves around a dark feminine aesthetic: minimal, cinematic, restrained. Inspired by the camera obscura — what hides itself always leaves an impression.
     `,
-    image: [obscvra_i2, obscvra_i3, obscvra_i4, obscvra_i5, obscvra_i6, obscvra_i7, obscvra_i8],
+    image: [
+      obscvra_i5,
+      {
+        type: "animatedGallery",
+        id: "skin-notes",
+        label: "OBSCVRA — Skin Notes",
+        columns: [[quiet, drop], [surface, serum], [rhythm, evening]],
+        variant: "alternating",
+        durationSeconds: 12,
+      },
+      obscvra_i6, obscvra_i8, obscvra_i9,
+      obscvra_i4, obscvra_i2, obscvra_mobile,
+    ],
     imageHeader: [obscvra_header],
     roles: ["Brand Designer", "Art Director", "Naming & concept", "Logo & visual identity", "Packaging art direction", "Full creative brief"],
   },
   {
-    id: 2,
-    slug: "sofa-club",
-    title: "Sofa Club",
+    id: 7,
+    slug: "slipdesktop",
+    title: "The Sip Desk",
     description: `
-This was my first experience designing a subscription-based app, where I focused on creating an intuitive yet visually engaging interface to make the ordering process straightforward and enjoyable.
+For this project, I designed a desktop application for Slip, a company specializing in high-quality silk products. The goal was to create an intuitive and visually appealing interface that reflects the brand’s luxurious aesthetic while providing a seamless user experience.
 
-It was also my first deep dive into app design, where I learned the importance of balancing functionality with aesthetics and gained valuable experience in crafting an intuitive user flow that enhances the customer experience.
+This project allowed me to explore desktop application design, focusing on usability and visual storytelling to enhance the overall brand experience.
 `,
-    image: [clubsofa_gif_1, clubsofa_i6, clubsofa_i7, clubsofa_i1, clubsofa_i8, clubsofa_i4, clubsofa_i5],
-    imageHeader: [clubsofa_iphone, hearder],
-    roles: ["creative direction", "app design"],
+    image: [slipDesktop_i0, slipDesktop_i1, slipDesktop_i2, slipDesktop_i3, slipDesktop_i4, slipDesktop_i5, slipDesktop_i6, slipDesktop_i7, slipDesktop_i8],
+    imageHeader: [slipDesktop_new],
+    roles: ["desktop app design", "visual design"],
   },
   {
     id: 5,
@@ -149,6 +159,28 @@ This project helped me refine my skills in 3D modeling and animation while align
     image: [moodboard_muji, styleMuij, i1_muji, i2_muji],
     imageHeader: [muiji_header],
     roles: ["creative direction", "3D modeling", "animation"],
+  },
+  {
+    id: 10,
+    slug: "solene",
+    title: "Solène",
+    description: `Visual identity for Solène, a homewear brand with a soft, refined aesthetic. The identity brings together an expressive serif wordmark, a flowing monogram, and a palette of blush pink, powder blue, cream, and deep brown. The visual universe extends across clothing tags, printed materials, and homewear imagery.`,
+    image: [solene_intro, solene_logo, solene_colors, solene_wordmark, solene_typography, solene_tags, solene_packaging, solene_fabrics, solene_lifestyle, solene_box, solene_navy, solene_blue, solene_collection],
+    imageHeader: [solene_header],
+    roles: ["Branding", "Visual identity", "Print design"],
+  },
+  {
+    id: 2,
+    slug: "sofa-club",
+    title: "Sofa Club",
+    description: `
+This was my first experience designing a subscription-based app, where I focused on creating an intuitive yet visually engaging interface to make the ordering process straightforward and enjoyable.
+
+It was also my first deep dive into app design, where I learned the importance of balancing functionality with aesthetics and gained valuable experience in crafting an intuitive user flow that enhances the customer experience.
+`,
+    image: [clubsofa_gif_1, clubsofa_i6, clubsofa_i7, clubsofa_i1, clubsofa_i8, clubsofa_i4, clubsofa_i5],
+    imageHeader: [clubsofa_iphone, hearder],
+    roles: ["creative direction", "app design"],
   },
   {
     id: 6,
@@ -165,19 +197,6 @@ This project allowed us to blend creativity with functionality, enhancing my ski
     roles: ["frontend", "backend", "web design", "ux design"],
     link: "https://devineyasmineyahyeaden.be/integration4/",
     research: "https://www.figma.com/proto/NmM4ivwzWdOezNF0SKkZNr/Integration-4?page-id=648%3A1035&node-id=920-2129&node-type=frame&viewport=199%2C-3687%2C0.15&t=vuBQjkpFYa9PODLF-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=920%3A2129",
-  },
-  {
-    id: 7,
-    slug: "slipdesktop",
-    title: "The Sip Desk",
-    description: `
-For this project, I designed a desktop application for Slip, a company specializing in high-quality silk products. The goal was to create an intuitive and visually appealing interface that reflects the brand’s luxurious aesthetic while providing a seamless user experience.
-
-This project allowed me to explore desktop application design, focusing on usability and visual storytelling to enhance the overall brand experience.
-`,
-    image: [slipDesktop_i0, slipDesktop_i1, slipDesktop_i2, slipDesktop_i3, slipDesktop_i4, slipDesktop_i5, slipDesktop_i6, slipDesktop_i7, slipDesktop_i8],
-    imageHeader: [slipDesktop_new],
-    roles: ["desktop app design", "visual design"],
   },
   {
     id: 9,

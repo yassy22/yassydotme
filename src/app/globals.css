@@ -3,7 +3,10 @@
 @tailwind utilities;
 
 :root {
-  --background: #FCFAF6;
+  --nav-padding: clamp(6px, 1vw, 12px);
+  --nav-height: calc(52px + 2 * var(--nav-padding) + env(safe-area-inset-top, 0px));
+  --home-accent: #171410;
+  --background: #FFFFFF;
   --background-black: #101010;
   --font-color: #101010;
   --off-white: #FDFCF8;
@@ -62,3 +65,8 @@ a {
 body { overflow-wrap: break-word; }
 img, video { max-width: 100%; }
 button, a { -webkit-tap-highlight-color: transparent; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .page-enter { animation: page-in .24s ease-out; }
+  @keyframes page-in { from { opacity: 0; } to { opacity: 1; } }
+}

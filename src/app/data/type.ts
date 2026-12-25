@@ -1,12 +1,34 @@
 import { StaticImageData } from "next/image";
 
 
+type GalleryPair = [StaticImageData, StaticImageData];
+
+export interface AnimatedGalleryBlock {
+  type: "animatedGallery";
+  id: string;
+  label: string;
+  columns: [GalleryPair, GalleryPair, GalleryPair];
+  variant: "synchronized" | "alternating";
+  durationSeconds?: number;
+}
+
 export interface IWork {
+  template?: "gallery" | "ux";
+  detailRoles?: string[];
+  language?: "nl" | "en";
+  study?: Array<{
+    label: string;
+    title: string;
+    body: string;
+    note?: string;
+    quote?: string;
+    screens?: Array<{ src: string; caption: string; position?: string }>;
+  }>;
   id: number;
   slug: string;
   title: string;
   description: string;
-  image: (string | StaticImageData)[];
+  image: (string | StaticImageData | AnimatedGalleryBlock)[];
   imageHeader: (string | StaticImageData)[];
   roles: string[] | string;
   video?: string;
