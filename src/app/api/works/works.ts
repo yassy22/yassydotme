@@ -42,11 +42,12 @@ import gwwc_i11 from "../../../../public/assets/images/works/gwwc/gwwc_i11.jpg";
 
 
 
+import sipSign from "../../../../public/assets/images/works/sipdesk/sign.png";
+import sipMenu from "../../../../public/assets/images/works/sipdesk/menu.png";
+import sipPoster from "../../../../public/assets/images/works/sipdesk/poster.png";
 import slipDesktop_i0 from "../../../../public/assets/images/works/sipdesk/i0.png";
 import slipDesktop_i1 from "../../../../public/assets/images/works/sipdesk/i1.png";
-import slipDesktop_i2 from "../../../../public/assets/images/works/sipdesk/i2.png";
 import slipDesktop_i3 from "../../../../public/assets/images/works/sipdesk/i3.png";
-import slipDesktop_i4 from "../../../../public/assets/images/works/sipdesk/i4.png";
 import slipDesktop_i5 from "../../../../public/assets/images/works/sipdesk/i5.png";
 import slipDesktop_i6 from "../../../../public/assets/images/works/sipdesk/i6.png";
 import slipDesktop_i7 from "../../../../public/assets/images/works/sipdesk/i7.png";
@@ -139,13 +140,13 @@ Luxury niche skincare brand concept — full visual identity developed from scra
     slug: "slipdesktop",
     title: "The Sip Desk",
     description: `
-For this project, I designed a desktop application for Slip, a company specializing in high-quality silk products. The goal was to create an intuitive and visually appealing interface that reflects the brand’s luxurious aesthetic while providing a seamless user experience.
+I created the visual identity for The Sip Desk, a coffee brand. For the logo, I paired bold lettering with a tiny cup, then drew a set of playful illustrations inspired by the little rituals of a coffee break.
 
-This project allowed me to explore desktop application design, focusing on usability and visual storytelling to enhance the overall brand experience.
+Coffee beans, croissants and mugs pop up across the brand, from takeaway cups to loyalty cards.
 `,
-    image: [slipDesktop_i0, slipDesktop_i1, slipDesktop_i2, slipDesktop_i3, slipDesktop_i4, slipDesktop_i5, slipDesktop_i6, slipDesktop_i7, slipDesktop_i8],
+    image: [slipDesktop_i0, sipSign, slipDesktop_i1, slipDesktop_i3, sipMenu, slipDesktop_i5, slipDesktop_i6, slipDesktop_i7, slipDesktop_i8, sipPoster],
     imageHeader: [slipDesktop_new],
-    roles: ["desktop app design", "visual design"],
+    roles: ["Branding", "Visual Design", "Illustration"],
   },
   {
     id: 5,
